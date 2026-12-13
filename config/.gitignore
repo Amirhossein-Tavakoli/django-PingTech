@@ -1,0 +1,20 @@
+# محیط مجازی
+venv/
+env/
+.venv/
+
+# دیتابیس
+db.sqlite3
+
+# فایل‌های پایتون
+__pycache__/
+*.py[cod]
+*$py.class
+
+# فایل‌های تنظیمات ویرایشگر
+.vscode/
+.idea/
+
+# فایل‌های سیستم‌عامل
+.DS_Store
+Thumbs.db
