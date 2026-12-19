@@ -5,6 +5,17 @@
       <mdui-menu-item value="{{ value }}">{{ label }}</mdui-menu-item>
     {% endfor %}
   </mdui-select>
+{% elif field.field.widget.input_type == "file" %}
+  <div class="file-field">
+    <div class="field-help">{{ field.label }}</div>
+    {% if field.value and field.value.url %}
+      <img src="{{ field.value.url }}" class="avatar-preview" alt="">
+    {% endif %}
+    <input type="file" name="{{ field.html_name }}" accept="image/*">
+  </div>
+{% elif field.name == "bio" %}
+  <mdui-text-field name="{{ field.html_name }}" label="{{ field.label }}"
+    rows="4" value="{{ field.value|default_if_none:'' }}"></mdui-text-field>
 {% else %}
   <mdui-text-field name="{{ field.html_name }}" label="{{ field.label }}"
     type="{{ field.field.widget.input_type }}"

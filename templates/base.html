@@ -23,6 +23,7 @@
       <mdui-button variant="text" href="#">تماس با ما</mdui-button>
     </nav>
     {% if user.is_authenticated %}
+    <mdui-button variant="text" href="{% url 'accounts:profile' user.username %}">{{ user.username }}</mdui-button>
   <span class="user-name">{{ user.username }}</span>
   <form method="post" action="{% url 'accounts:logout' %}" class="inline-form">
     {% csrf_token %}
@@ -46,6 +47,13 @@
 
   <mdui-layout-main>
     <div class="container">
+      {% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+      <mdui-card variant="filled" class="msg">{{ message }}</mdui-card>
+    {% endfor %}
+  </div>
+{% endif %}
       {% block content %}{% endblock %}
     </div>
     <footer>© TechPing</footer>

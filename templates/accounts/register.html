@@ -5,10 +5,18 @@
 {% block content %}
 <mdui-card variant="outlined" class="auth-card">
   <h1>ساخت حساب جدید</h1>
-  <form method="post">
+  <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
-    {% for error in form.non_field_errors %}<div class="field-error">{{ error }}</div>{% endfor %}
-    {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+
+    {% for error in user_form.non_field_errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+    {% for error in profile_form.non_field_errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+
+    <h3 class="form-section">اطلاعات حساب</h3>
+    {% for field in user_form %}{% include "includes/field.html" %}{% endfor %}
+
+    <h3 class="form-section">اطلاعات پروفایل</h3>
+    {% for field in profile_form %}{% include "includes/field.html" %}{% endfor %}
+
     <mdui-button type="submit" full-width>ثبت‌نام</mdui-button>
   </form>
   <p>قبلاً ثبت‌نام کرده‌ای؟ <a href="{% url 'accounts:login' %}">وارد شو</a></p>

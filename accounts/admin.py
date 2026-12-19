@@ -4,14 +4,30 @@ from django.contrib.auth.admin import UserAdmin
 from .models import Profile, User
 
 
-# Register your models here.
+class ProfileInline(admin.StackedInline):
+    model = Profile
+    can_delete = False
+
+
 @admin.register(User)
 class CustomUserAdmin(UserAdmin):
-    fieldsets = UserAdmin.fieldsets + (("اطلاعات بیشتر", {"fields": ("role",)}),)
-    add_fieldsets = UserAdmin.add_fieldsets + (
-        ("اطلاعات بیشتر", {"fields": ("email", "role")}),
+    fieldsets = (
+        (None, {"fields": ("username", "password")}),
+        (
+            "دسترسی‌ها",
+            {
+                "fields": (
+                    "is_active",
+                    "is_staff",
+                    "is_superuser",
+                    "groups",
+                    "user_permissions",
+                )
+            },
+        ),
+        ("تاریخ‌ها", {"fields": ("last_login",)}),
     )
-    list_display = ("username", "email", "role", "is_staff")
-
-
-admin.site.register(Profile)
+    list_display = ("username", "is_staff", "is_active")
+    search_fields = ("username",)
+    ordering = ("username",)
+    inlines = [ProfileInline]
