@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}خانه | TechPing{% endblock %}
+
+{% block content %}
+  <mdui-card variant="filled" class="hero">
+    <h1>به TechPing خوش آمدی</h1>
+    <p>جایی برای اشتراک دانش فنی، معرفی پروژه‌ها و گفتگو میان علاقه‌مندان فناوری.</p>
+    <mdui-button>شروع کن</mdui-button>
+  </mdui-card>
+
+  <div class="cards">
+    <mdui-card variant="outlined"><h3>مقالات</h3><p>آموزش‌های کاربردی شبکه، امنیت و برنامه‌نویسی.</p></mdui-card>
+    <mdui-card variant="outlined"><h3>پروژه‌ها</h3><p>نمونه‌کارهای عملی با لینک مخزن.</p></mdui-card>
+    <mdui-card variant="outlined"><h3>جامعه</h3><p>دیدگاه، پرسش و تعامل با اعضا.</p></mdui-card>
+  </div>
+{% endblock %}

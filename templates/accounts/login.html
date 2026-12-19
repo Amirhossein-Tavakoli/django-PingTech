@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}ورود | TechPing{% endblock %}
+
+{% block content %}
+<mdui-card variant="outlined" class="auth-card">
+  <h1>ورود به حساب</h1>
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% for error in form.non_field_errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+    {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+    <mdui-button type="submit" full-width>ورود</mdui-button>
+  </form>
+  <p>حساب نداری؟ <a href="{% url 'accounts:register' %}">ثبت‌نام کن</a></p>
+</mdui-card>
+{% endblock %}
