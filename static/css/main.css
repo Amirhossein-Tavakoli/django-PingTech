@@ -52,3 +52,9 @@ footer {
 .avatar-preview { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; display: block; margin: 8px 0; }
 .profile-card { text-align: center; }
 .big-avatar { width: 96px; height: 96px; font-size: 40px; margin: 0 auto 8px; }
+
+.contact-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; align-items: start; }
+.info-card, .form-card { display: block; padding: 24px; }
+.info-card p { margin: 8px 0; }
+.form-card form { display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }

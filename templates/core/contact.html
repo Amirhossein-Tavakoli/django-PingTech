@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}تماس با ما | TechPing{% endblock %}
+
+{% block content %}
+<h1>تماس با ما</h1>
+
+<div class="contact-grid">
+  <mdui-card variant="filled" class="info-card">
+    <h3>اطلاعات تماس</h3>
+    <p>ایمیل: info@techping.example</p>
+    <p>تلفن: ۰۳۱-۰۰۰۰۰۰۰۰</p>
+    <p>ساعت پاسخ‌گویی: شنبه تا چهارشنبه، ۹ تا ۱۷</p>
+    <p class="field-help">این اطلاعات نمایشی است.</p>
+  </mdui-card>
+
+  <mdui-card variant="outlined" class="form-card">
+    <h3>پیام بفرست</h3>
+    <form method="post">
+      {% csrf_token %}
+      {% for error in form.non_field_errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+      {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+      <mdui-button type="submit" full-width>ارسال پیام</mdui-button>
+    </form>
+  </mdui-card>
+</div>
+{% endblock %}

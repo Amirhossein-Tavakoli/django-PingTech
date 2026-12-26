@@ -13,7 +13,7 @@
     {% endif %}
     <input type="file" name="{{ field.html_name }}" accept="image/*">
   </div>
-{% elif field.name == "bio" %}
+  {% elif field.widget_type == "textarea" %}
   <mdui-text-field name="{{ field.html_name }}" label="{{ field.label }}"
     rows="4" value="{{ field.value|default_if_none:'' }}"></mdui-text-field>
 {% else %}

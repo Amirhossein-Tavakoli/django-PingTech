@@ -19,8 +19,8 @@
       <mdui-button variant="text" href="{% url 'core:home' %}">خانه</mdui-button>
       <mdui-button variant="text" href="#">مقالات</mdui-button>
       <mdui-button variant="text" href="#">پروژه‌ها</mdui-button>
-      <mdui-button variant="text" href="#">درباره ما</mdui-button>
-      <mdui-button variant="text" href="#">تماس با ما</mdui-button>
+<mdui-button variant="text" href="{% url 'core:about' %}">درباره ما</mdui-button>
+<mdui-button variant="text" href="{% url 'core:contact' %}">تماس با ما</mdui-button>
     </nav>
     {% if user.is_authenticated %}
     <mdui-button variant="text" href="{% url 'accounts:profile' user.username %}">{{ user.username }}</mdui-button>
@@ -40,8 +40,8 @@
       <mdui-list-item href="{% url 'core:home' %}">خانه</mdui-list-item>
       <mdui-list-item href="#">مقالات</mdui-list-item>
       <mdui-list-item href="#">پروژه‌ها</mdui-list-item>
-      <mdui-list-item href="#">درباره ما</mdui-list-item>
-      <mdui-list-item href="#">تماس با ما</mdui-list-item>
+      <mdui-list-item href="{% url 'core:about' %}">درباره ما</mdui-list-item>
+<mdui-list-item href="{% url 'core:contact' %}">تماس با ما</mdui-list-item>
     </mdui-list>
   </mdui-navigation-drawer>
 
