@@ -5,6 +5,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import ProfileForm, RegisterForm
 from .models import Profile, User
+from django.contrib.auth.decorators import login_required
 
 
 def register(request):
@@ -46,3 +47,18 @@ def profile_detail(request, username):
         "accounts/profile.html",
         {"profile_user": profile_user, "profile": profile},
     )
+
+@login_required
+def profile_edit(request):
+    profile, _ = Profile.objects.get_or_create(user=request.user)
+
+    if request.method == "POST":
+        form = ProfileForm(request.POST, request.FILES, instance=profile)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "پروفایل ذخیره شد.")
+            return redirect("accounts:profile", username=request.user.username)
+    else:
+        form = ProfileForm(instance=profile)
+
+    return render(request, "accounts/profile_edit.html", {"form": form})

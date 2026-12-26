@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}ویرایش پروفایل | TechPing{% endblock %}
+
+{% block content %}
+<mdui-card variant="outlined" class="auth-card">
+  <h1>ویرایش پروفایل</h1>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for error in form.non_field_errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+    {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+    <mdui-button type="submit" full-width>ذخیره</mdui-button>
+    <mdui-button variant="text" full-width href="{% url 'accounts:profile' user.username %}">انصراف</mdui-button>
+  </form>
+</mdui-card>
+{% endblock %}

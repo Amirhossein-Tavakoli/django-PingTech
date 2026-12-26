@@ -29,6 +29,7 @@
     <p class="field-help">فقط خودت این‌ها را می‌بینی:</p>
     {% if profile.email %}<p>ایمیل: {{ profile.email }}</p>{% endif %}
     {% if profile.phone %}<p>تلفن: {{ profile.phone }}</p>{% endif %}
+    <mdui-button href="{% url 'accounts:profile_edit' %}">ویرایش پروفایل</mdui-button>
   {% endif %}
 </mdui-card>
 {% endblock %}
