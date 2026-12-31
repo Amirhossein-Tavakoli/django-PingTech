@@ -32,4 +32,16 @@
     <mdui-button href="{% url 'accounts:profile_edit' %}">ویرایش پروفایل</mdui-button>
   {% endif %}
 </mdui-card>
+{% if articles %}
+<div class="narrow">
+  <h2>مقاله‌ها</h2>
+  <mdui-list>
+    {% for a in articles %}
+      <mdui-list-item href="{{ a.get_absolute_url }}">
+        {{ a.title }}{% if a.status != "published" %} <span class="field-help">(پیش‌نویس)</span>{% endif %}
+      </mdui-list-item>
+    {% endfor %}
+  </mdui-list>
+</div>
+{% endif %}
 {% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} | TechPing{% endblock %}
+
+{% block content %}
+<mdui-card variant="outlined" class="form-wide">
+  <h1>{{ title }}</h1>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for error in form.non_field_errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+    {% for field in form %}{% include "includes/field.html" %}{% endfor %}
+    <mdui-button type="submit" full-width>ذخیره</mdui-button>
+    <mdui-button variant="text" full-width href="{% url 'articles:list' %}">انصراف</mdui-button>
+  </form>
+</mdui-card>
+{% endblock %}

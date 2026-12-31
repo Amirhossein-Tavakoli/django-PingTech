@@ -1,10 +1,19 @@
-{% if field.name == "role" %}
+{% if field.widget_type == "select" %}
   <mdui-select name="{{ field.html_name }}" label="{{ field.label }}"
-               value="{{ field.value|default:'enthusiast' }}">
+               value="{{ field.value|default_if_none:'' }}">
     {% for value, label in field.field.choices %}
       <mdui-menu-item value="{{ value }}">{{ label }}</mdui-menu-item>
     {% endfor %}
   </mdui-select>
+{% elif field.widget_type == "checkboxselectmultiple" %}
+  <div class="check-group">
+    <div class="field-help">{{ field.label }}</div>
+    <div class="check-list">
+      {% for checkbox in field %}
+        <label class="check-item">{{ checkbox.tag }} {{ checkbox.choice_label }}</label>
+      {% endfor %}
+    </div>
+  </div>
 {% elif field.field.widget.input_type == "file" %}
   <div class="file-field">
     <div class="field-help">{{ field.label }}</div>
@@ -13,9 +22,11 @@
     {% endif %}
     <input type="file" name="{{ field.html_name }}" accept="image/*">
   </div>
-  {% elif field.widget_type == "textarea" %}
+{% elif field.widget_type == "textarea" %}
   <mdui-text-field name="{{ field.html_name }}" label="{{ field.label }}"
-    rows="4" value="{{ field.value|default_if_none:'' }}"></mdui-text-field>
+    rows="{{ field.field.widget.attrs.rows|default:4 }}"
+    value="{{ field.value|default_if_none:'' }}"
+    {% if field.field.required %}required{% endif %}></mdui-text-field>
 {% else %}
   <mdui-text-field name="{{ field.html_name }}" label="{{ field.label }}"
     type="{{ field.field.widget.input_type }}"

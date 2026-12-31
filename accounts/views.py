@@ -42,10 +42,15 @@ def register(request):
 def profile_detail(request, username):
     profile_user = get_object_or_404(User, username=username)
     profile, _ = Profile.objects.get_or_create(user=profile_user)
+
+    articles = profile_user.articles.select_related("category")
+    if request.user != profile_user:
+        articles = articles.filter(status="published")
+
     return render(
         request,
         "accounts/profile.html",
-        {"profile_user": profile_user, "profile": profile},
+        {"profile_user": profile_user, "profile": profile, "articles": articles},
     )
 
 @login_required

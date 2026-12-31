@@ -10,7 +10,12 @@
 
   <img src="{{ article.image.url }}" alt="{{ article.title }}" class="detail-cover">
   <h1>{{ article.title }}</h1>
-
+    {% if request.user == article.author %}
+    <div class="owner-actions">
+      <mdui-button variant="tonal" href="{% url 'articles:edit' article.slug %}">ویرایش</mdui-button>
+      <mdui-button variant="outlined" href="{% url 'articles:delete' article.slug %}">حذف</mdui-button>
+    </div>
+  {% endif %}
   <div class="author-row">
     {% if article.author.profile.avatar %}
       <mdui-avatar src="{{ article.author.profile.avatar.url }}"></mdui-avatar>

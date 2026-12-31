@@ -3,7 +3,12 @@
 {% block title %}مقالات | TechPing{% endblock %}
 
 {% block content %}
-<h1>مقالات</h1>
+<div class="list-head">
+  <h1>مقالات</h1>
+  {% if user.is_authenticated %}
+    <mdui-button href="{% url 'articles:create' %}">نوشتن مقاله</mdui-button>
+  {% endif %}
+</div>
 
 <form method="get" class="search-bar">
   <mdui-text-field name="q" label="جستجو در مقالات" value="{{ q }}" clearable></mdui-text-field>

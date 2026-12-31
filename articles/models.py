@@ -63,7 +63,7 @@ class Article(models.Model):
             base = slugify(self.title, allow_unicode=True)[:200] or "article"
             slug = base
             n = 2
-            while Article.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+            while slug in {"new"} or Article.objects.filter(slug=slug).exclude(pk=self.pk).exists():
                 slug = f"{base}-{n}"
                 n += 1
             self.slug = slug
