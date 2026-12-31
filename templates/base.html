@@ -17,7 +17,7 @@
     <mdui-top-app-bar-title>TechPing</mdui-top-app-bar-title>
     <nav class="desktop-nav">
       <mdui-button variant="text" href="{% url 'core:home' %}">خانه</mdui-button>
-      <mdui-button variant="text" href="#">مقالات</mdui-button>
+      <mdui-button variant="text" href="{% url 'articles:list' %}">مقالات</mdui-button>
       <mdui-button variant="text" href="#">پروژه‌ها</mdui-button>
 <mdui-button variant="text" href="{% url 'core:about' %}">درباره ما</mdui-button>
 <mdui-button variant="text" href="{% url 'core:contact' %}">تماس با ما</mdui-button>
@@ -38,7 +38,7 @@
   <mdui-navigation-drawer id="drawer" placement="right" modal close-on-esc close-on-overlay-click>
     <mdui-list>
       <mdui-list-item href="{% url 'core:home' %}">خانه</mdui-list-item>
-      <mdui-list-item href="#">مقالات</mdui-list-item>
+      <mdui-list-item href="{% url 'articles:list' %}">مقالات</mdui-list-item>
       <mdui-list-item href="#">پروژه‌ها</mdui-list-item>
       <mdui-list-item href="{% url 'core:about' %}">درباره ما</mdui-list-item>
 <mdui-list-item href="{% url 'core:contact' %}">تماس با ما</mdui-list-item>

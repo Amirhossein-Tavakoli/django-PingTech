@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} | TechPing{% endblock %}
+
+{% block content %}
+<article>
+  {% if article.status != "published" %}
+    <mdui-card variant="filled" class="msg">این مقاله پیش‌نویس است و فقط نویسنده و ادمین آن را می‌بینند.</mdui-card>
+  {% endif %}
+
+  <img src="{{ article.image.url }}" alt="{{ article.title }}" class="detail-cover">
+  <h1>{{ article.title }}</h1>
+
+  <div class="author-row">
+    {% if article.author.profile.avatar %}
+      <mdui-avatar src="{{ article.author.profile.avatar.url }}"></mdui-avatar>
+    {% else %}
+      <mdui-avatar>{{ article.author.username|first|upper }}</mdui-avatar>
+    {% endif %}
+    <a href="{% url 'accounts:profile' article.author.username %}">{{ article.author.display_name }}</a>
+    <span class="field-help">{{ article.created_at|date:"j F Y" }}</span>
+  </div>
+
+  <div class="detail-chips">
+    <mdui-chip href="{% url 'articles:list' %}?category={{ article.category.slug }}">{{ article.category.name }}</mdui-chip>
+    {% for tag in article.tags.all %}<mdui-chip>{{ tag.name }}</mdui-chip>{% endfor %}
+  </div>
+
+  <div class="article-text">{{ article.body|linebreaks }}</div>
+</article>
+
+{% if related %}
+  <h2>مقاله‌های مرتبط</h2>
+  <div class="article-grid">
+    {% for article in related %}{% include "includes/article_card.html" %}{% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

@@ -58,3 +58,24 @@ footer {
 .info-card p { margin: 8px 0; }
 .form-card form { display: flex; flex-direction: column; gap: 16px; }
 @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+
+/* مقالات */
+a.card-link { text-decoration: none; color: inherit; display: block; }
+.article-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.article-card { display: block; width: 100%; overflow: hidden; }
+.article-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.article-body { padding: 16px; }
+.article-body h3 { margin: 8px 0; font-size: 17px; }
+.article-body p { margin: 0 0 12px; opacity: 0.8; font-size: 14px; }
+.article-meta { display: flex; justify-content: space-between; font-size: 12px; opacity: 0.7; }
+.search-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; }
+.search-bar mdui-text-field { flex: 1; }
+.cat-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.pager { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 32px 0; }
+.detail-cover { width: 100%; max-height: 420px; object-fit: cover; border-radius: 16px; }
+.author-row { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
+.author-row a { color: inherit; font-weight: bold; text-decoration: none; }
+.detail-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.article-text { line-height: 2.1; font-size: 17px; margin: 24px 0; max-width: 760px; }
+@media (max-width: 960px) { .article-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .article-grid { grid-template-columns: 1fr; } }

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}مقالات | TechPing{% endblock %}
+
+{% block content %}
+<h1>مقالات</h1>
+
+<form method="get" class="search-bar">
+  <mdui-text-field name="q" label="جستجو در مقالات" value="{{ q }}" clearable></mdui-text-field>
+  {% if current_category %}<input type="hidden" name="category" value="{{ current_category }}">{% endif %}
+  <mdui-button type="submit">جستجو</mdui-button>
+</form>
+
+<div class="cat-filters">
+  <mdui-button size="small" variant="{% if not current_category %}filled{% else %}outlined{% endif %}"
+               href="{% url 'articles:list' %}{% if q %}?q={{ q|urlencode }}{% endif %}">همه</mdui-button>
+  {% for c in categories %}
+    <mdui-button size="small" variant="{% if current_category == c.slug %}filled{% else %}outlined{% endif %}"
+                 href="?category={{ c.slug }}{% if q %}&q={{ q|urlencode }}{% endif %}">{{ c.name }}</mdui-button>
+  {% endfor %}
+</div>
+
+{% if page_obj %}
+  <div class="article-grid">
+    {% for article in page_obj %}{% include "includes/article_card.html" %}{% endfor %}
+  </div>
+
+  {% if page_obj.has_other_pages %}
+  <nav class="pager">
+    {% if page_obj.has_previous %}
+      <mdui-button variant="text" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}">قبلی</mdui-button>
+    {% endif %}
+    <span>صفحه {{ page_obj.number }} از {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <mdui-button variant="text" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}">بعدی</mdui-button>
+    {% endif %}
+  </nav>
+  {% endif %}
+{% else %}
+  <mdui-card variant="filled" class="info-card"><p>مقاله‌ای پیدا نشد. فیلتر یا عبارت جستجو را عوض کن.</p></mdui-card>
+{% endif %}
+{% endblock %}

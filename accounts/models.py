@@ -41,7 +41,13 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self):
         return self.username
-
+        
+    @property
+    def display_name(self):
+        profile = getattr(self, "profile", None)
+        if profile and (profile.first_name or profile.last_name):
+            return f"{profile.first_name} {profile.last_name}".strip()
+        return self.username
 
 class Profile(models.Model):
     class Role(models.TextChoices):
