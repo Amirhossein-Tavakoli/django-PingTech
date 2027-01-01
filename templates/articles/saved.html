@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}مقاله‌های ذخیره‌شده | TechPing{% endblock %}
+
+{% block content %}
+<h1>مقاله‌های ذخیره‌شده</h1>
+{% if articles %}
+  <div class="article-grid">
+    {% for article in articles %}{% include "includes/article_card.html" %}{% endfor %}
+  </div>
+{% else %}
+  <mdui-card variant="filled" class="info-card"><p>هنوز مقاله‌ای ذخیره نکرده‌ای.</p></mdui-card>
+{% endif %}
+{% endblock %}

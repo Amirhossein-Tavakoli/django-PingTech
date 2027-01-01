@@ -7,6 +7,7 @@
   <h1>مقالات</h1>
   {% if user.is_authenticated %}
     <mdui-button href="{% url 'articles:create' %}">نوشتن مقاله</mdui-button>
+    <mdui-button variant="outlined" href="{% url 'articles:saved' %}">ذخیره‌شده‌ها</mdui-button>
   {% endif %}
 </div>
 

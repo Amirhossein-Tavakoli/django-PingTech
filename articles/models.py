@@ -63,7 +63,7 @@ class Article(models.Model):
             base = slugify(self.title, allow_unicode=True)[:200] or "article"
             slug = base
             n = 2
-            while slug in {"new"} or Article.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+            while slug in {"new", "saved"} or Article.objects.filter(slug=slug).exclude(pk=self.pk).exists():
                 slug = f"{base}-{n}"
                 n += 1
             self.slug = slug
@@ -71,3 +71,40 @@ class Article(models.Model):
 
     def get_absolute_url(self):
         return reverse("articles:detail", args=[self.slug])
+
+
+class ArticleLike(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="article_likes"
+    )
+    article = models.ForeignKey(Article, on_delete=models.CASCADE, related_name="likes")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "article"], name="unique_article_like")
+        ]
+        verbose_name = "لایک"
+        verbose_name_plural = "لایک‌ها"
+
+    def __str__(self):
+        return f"{self.user} ♥ {self.article}"
+
+
+class Bookmark(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="bookmarks"
+    )
+    article = models.ForeignKey(Article, on_delete=models.CASCADE, related_name="bookmarks")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "article"], name="unique_article_bookmark")
+        ]
+        ordering = ["-created_at"]
+        verbose_name = "نشان‌شده"
+        verbose_name_plural = "نشان‌شده‌ها"
+
+    def __str__(self):
+        return f"{self.user} ★ {self.article}"

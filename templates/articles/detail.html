@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-
+{% load static %}
 {% block title %}{{ article.title }} | TechPing{% endblock %}
 
 {% block content %}
@@ -32,6 +32,23 @@
   </div>
 
   <div class="article-text">{{ article.body|linebreaks }}</div>
+    {% if article.status == "published" %}
+  <div class="reactions" id="reactions"
+       data-csrf="{{ csrf_token }}"
+       data-auth="{% if user.is_authenticated %}1{% else %}0{% endif %}"
+       data-login="{% url 'accounts:login' %}">
+    <mdui-button class="react-btn" variant="{% if liked %}filled{% else %}outlined{% endif %}"
+                 data-url="{% url 'articles:like' article.slug %}" data-on="♥" data-off="♡">
+      <span class="icon">{% if liked %}♥{% else %}♡{% endif %}</span>
+      <span class="count">{{ like_count }}</span>
+    </mdui-button>
+    <mdui-button class="react-btn" variant="{% if bookmarked %}filled{% else %}outlined{% endif %}"
+                 data-url="{% url 'articles:bookmark' article.slug %}" data-on="★" data-off="☆">
+      <span class="icon">{% if bookmarked %}★{% else %}☆{% endif %}</span>
+      ذخیره
+    </mdui-button>
+  </div>
+  {% endif %}
 </article>
 
 {% if related %}
@@ -40,4 +57,7 @@
     {% for article in related %}{% include "includes/article_card.html" %}{% endfor %}
   </div>
 {% endif %}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/reactions.js' %}"></script>
 {% endblock %}

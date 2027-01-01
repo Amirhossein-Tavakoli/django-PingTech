@@ -20,6 +20,21 @@ from core.models import Category
 from .forms import ArticleForm
 from .models import Article
 
+from django.conf import settings
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
+from django.core.paginator import Paginator
+from django.db.models import Q
+from django.http import Http404, JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render, resolve_url
+from django.views.decorators.http import require_POST
+
+from core.models import Category
+
+from .forms import ArticleForm
+from .models import Article, ArticleLike, Bookmark
+
 
 def article_list(request):
     articles = Article.objects.filter(
@@ -67,8 +82,20 @@ def article_detail(request, slug):
         .exclude(pk=article.pk)
         .select_related("author__profile", "category")[:3]
     )
-    return render(request, "articles/detail.html", {"article": article, "related": related})
 
+    liked = bookmarked = False
+    if request.user.is_authenticated:
+        liked = article.likes.filter(user=request.user).exists()
+        bookmarked = article.bookmarks.filter(user=request.user).exists()
+
+    context = {
+        "article": article,
+        "related": related,
+        "like_count": article.likes.count(),
+        "liked": liked,
+        "bookmarked": bookmarked,
+    }
+    return render(request, "articles/detail.html", context)
 
 def can_write(user):
     # شرط نوشتن مقاله. اگر بخواهیم فقط «متخصص‌ها» بنویسند، فقط همین‌جا عوض می‌شود:
@@ -128,3 +155,37 @@ def article_delete(request, slug):
         return redirect("articles:list")
 
     return render(request, "articles/confirm_delete.html", {"article": article})
+
+
+def _toggle(request, slug, model):
+    if not request.user.is_authenticated:
+        return JsonResponse(
+            {"error": "login_required", "login_url": resolve_url(settings.LOGIN_URL)},
+            status=401,
+        )
+
+    article = get_object_or_404(Article, slug=slug, status=Article.Status.PUBLISHED)
+    obj, created = model.objects.get_or_create(user=request.user, article=article)
+    if not created:
+        obj.delete()
+
+    count = model.objects.filter(article=article).count()
+    return JsonResponse({"active": created, "count": count})
+
+
+@require_POST
+def article_like(request, slug):
+    return _toggle(request, slug, ArticleLike)
+
+
+@require_POST
+def article_bookmark(request, slug):
+    return _toggle(request, slug, Bookmark)
+
+
+@login_required
+def bookmark_list(request):
+    articles = Article.objects.filter(
+        bookmarks__user=request.user, status=Article.Status.PUBLISHED
+    ).select_related("author__profile", "category")
+    return render(request, "articles/saved.html", {"articles": articles})

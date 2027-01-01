@@ -86,3 +86,4 @@ a.card-link { text-decoration: none; color: inherit; display: block; }
 .check-list { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 6px; }
 .check-item { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .narrow { max-width: 760px; margin: 0 auto; }
+.reactions { display: flex; gap: 8px; margin: 24px 0; }
